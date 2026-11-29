@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectPage from '../../components/ProjectPage.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('projects', ({ id }) => id.startsWith('pt/'))).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id.split('/')[1] },
+    props: { entry, figureNumber: i + 1 },
+  }));
+}
+
+const { entry, figureNumber } = Astro.props;
+---
+<ProjectPage lang="pt" entry={entry} figureNumber={figureNumber} />

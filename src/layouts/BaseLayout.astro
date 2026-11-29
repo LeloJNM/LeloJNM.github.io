@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+import { t, homeHref, contact, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** The same page in the other language. */
+  altHref: string;
+}
+const { lang, title, description, altHref } = Astro.props;
+const tr = t(lang);
+const other: Lang = lang === 'pt' ? 'en' : 'pt';
+const home = homeHref(lang);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternate = new URL(altHref, Astro.site);
+---
+<!doctype html>
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang === 'pt' ? 'pt-BR' : 'en'} href={canonical} />
+    <link rel="alternate" hreflang={other === 'pt' ? 'pt-BR' : 'en'} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={lang === 'pt' ? canonical : alternate} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+  </head>
+  <body>
+    <a class="btn skip-link" href="#main">{tr('nav.skip')}</a>
+    <header class="site-header">
+      <div class="wrap site-header__row">
+        <a class="site-header__name" href={home}>Aurélio Magalhães</a>
+        <nav aria-label={tr('nav.label')}>
+          <ul class="site-nav">
+            <li><a href={`${home}#projects`}>{tr('nav.projects')}</a></li>
+            <li><a href={`${home}#about`}>{tr('nav.about')}</a></li>
+            <li><a href={`${home}#contact`}>{tr('nav.contact')}</a></li>
+            <li>
+              <a class="site-nav__lang" href={altHref} hreflang={other === 'pt' ? 'pt-BR' : 'en'} lang={other === 'pt' ? 'pt-BR' : 'en'}>
+                {tr('nav.switch')}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__row">
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <span>{tr('footer.place')}</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--grid);
+  }
+  .site-header__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-6);
+    padding-block: var(--s-4);
+  }
+  .site-header__name {
+    font-weight: var(--t-h3-weight);
+    font-stretch: var(--t-h3-stretch);
+    font-size: var(--t-small-size);
+    text-decoration: none;
+  }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-6);
+    list-style: none;
+    padding: 0;
+    font-size: var(--t-caption-size);
+  }
+  .site-nav a {
+    display: inline-block;
+    padding-block: var(--s-2);
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .site-nav a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .site-nav__lang {
+    font-weight: var(--w-semibold);
+  }
+  .site-nav .site-nav__lang {
+    color: var(--signal);
+  }
+
+  .site-footer {
+    border-top: 2px solid var(--ink);
+    margin-top: var(--s-16);
+  }
+  .site-footer__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-6);
+    padding-block: var(--s-6);
+    font-size: var(--t-caption-size);
+  }
+</style>

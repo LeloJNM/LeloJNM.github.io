@@ -1,0 +1,107 @@
+---
+import Plot from './Plot.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  figure: 'voice' | 'sync' | 'altitude';
+  figureCaption: string;
+  figureNumber: number;
+  figLabel: string;
+  specs: { label: string; value: string }[];
+}
+const { href, title, summary, figure, figureCaption, figureNumber, figLabel, specs } = Astro.props;
+---
+<article class="card">
+  <h3 class="h3 card__title"><a href={href}>{title}</a></h3>
+  <figure class="card__figure">
+    <div class="card__plot"><Plot kind={figure} /></div>
+    <figcaption class="caption">{figLabel} {figureNumber}: {figureCaption}</figcaption>
+  </figure>
+  <p class="card__summary">{summary}</p>
+  <dl class="card__specs">
+    {specs.slice(0, 3).map((s) => (
+      <div>
+        <dt>{s.label}</dt>
+        <dd>{s.value}</dd>
+      </div>
+    ))}
+  </dl>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--grid);
+    border-radius: var(--r-card);
+    padding: var(--s-6);
+  }
+  .card:hover {
+    border-color: var(--signal);
+  }
+  .card:has(a:focus-visible) {
+    outline: 3px solid var(--signal);
+    outline-offset: 3px;
+  }
+  /* Title first in reading order, figure first on screen. */
+  .card__figure {
+    order: -1;
+  }
+  .card__plot {
+    height: 9.5rem;
+    border: 1px solid var(--grid);
+    border-radius: var(--r-figure);
+    overflow: hidden;
+  }
+  .card__figure figcaption {
+    margin-top: var(--s-2);
+  }
+  .card__title {
+    margin-top: var(--s-4);
+  }
+  /* The whole card is the link's target; the link text stays the title. */
+  .card__title a {
+    text-decoration: none;
+  }
+  .card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-card);
+  }
+  .card__title a:focus-visible {
+    outline: none;
+  }
+  .card:hover .card__title a {
+    color: var(--signal);
+  }
+  .card__summary {
+    margin-top: var(--s-2);
+    font-size: var(--t-small-size);
+    line-height: var(--t-small-lh);
+    color: var(--muted);
+  }
+  .card__specs {
+    margin-top: auto;
+    padding-top: var(--s-4);
+    font-size: var(--t-caption-size);
+    line-height: var(--t-caption-lh);
+  }
+  .card__specs div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: var(--s-2);
+    border-top: 1px solid var(--grid);
+  }
+  .card__specs dt {
+    color: var(--muted);
+  }
+  .card__specs dd {
+    text-align: right;
+  }
+</style>

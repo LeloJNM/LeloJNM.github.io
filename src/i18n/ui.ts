@@ -1,0 +1,95 @@
+export const languages = { pt: 'Português', en: 'English' } as const;
+export type Lang = keyof typeof languages;
+
+export const contact = {
+  email: 'aureliomagalhaes.dev@gmail.com',
+  github: 'https://github.com/LeloJNM',
+  linkedin: 'https://www.linkedin.com/in/aureliomagalhaes/',
+};
+
+export const ui = {
+  pt: {
+    'meta.title': 'Aurélio Magalhães, Engenharia de Computação',
+    'meta.description':
+      'Portfólio de Aurélio Magalhães: robô tutor por voz, app de vendas offline-first e computador de bordo para minifoguetes.',
+    'nav.label': 'Principal',
+    'nav.skip': 'Pular para o conteúdo',
+    'fig': 'Fig.',
+    'hero.email': 'E-mail',
+    'nav.projects': 'Projetos',
+    'nav.about': 'Sobre',
+    'nav.contact': 'Contato',
+    'nav.switch': 'English',
+    'hero.pitch':
+      'Estudante de Engenharia de Computação na UFPB. Construo sistemas inteiros, do firmware no ESP32 ao backend com IA.',
+    'hero.status': 'Procurando estágio, trainee ou vaga júnior, em João Pessoa ou remoto.',
+    'hero.cv': 'Baixar currículo (PDF)',
+    'hero.figure': 'Uma fala chegando ao robô tutor: o sinal de voz que o firmware captura e envia ao backend.',
+    'projects.title': 'Projetos',
+    'about.title': 'Sobre mim',
+    'about.body': [
+      'Sou técnico em Eletrônica pelo IFPB e estou na reta final de Engenharia de Computação na UFPB. Hoje sou bolsista de pesquisa no Laboratório TRIL e desenvolvedor full-stack voluntário na ExternaGran.',
+      'Gosto de ensinar: fui monitor de Circuitos Digitais I, instrutor de robótica com Arduino e montei um curso de 120 horas de microcontroladores para 15 jovens no projeto Paraíba Digital.',
+    ],
+    'contact.title': 'Contato',
+    'contact.body': 'O jeito mais rápido de falar comigo é por email.',
+    'project.back': 'Voltar aos projetos',
+    'project.specs': 'Ficha técnica',
+    'project.photos': 'Fotos',
+    'project.video': 'Vídeo',
+    'project.repo': 'Ver o código no GitHub',
+    'project.open': 'Ampliar foto',
+    'project.close': 'Fechar',
+    'footer.place': 'João Pessoa, PB, Brasil',
+  },
+  en: {
+    'meta.title': 'Aurélio Magalhães, Computer Engineering',
+    'meta.description':
+      'Portfolio of Aurélio Magalhães: a voice tutor robot, an offline-first sales app and a flight computer for model rockets.',
+    'nav.label': 'Main',
+    'nav.skip': 'Skip to content',
+    'fig': 'Fig.',
+    'hero.email': 'Email',
+    'nav.projects': 'Projects',
+    'nav.about': 'About',
+    'nav.contact': 'Contact',
+    'nav.switch': 'Português',
+    'hero.pitch':
+      'Computer Engineering student at UFPB, Brazil. I build whole systems, from ESP32 firmware to AI backends.',
+    'hero.status': 'Looking for an internship, trainee or junior role, remote or in João Pessoa.',
+    'hero.cv': 'Download CV (PDF, in Portuguese)',
+    'hero.figure': 'A spoken sentence reaching the voice tutor robot: the signal the firmware captures and streams to the backend.',
+    'projects.title': 'Projects',
+    'about.title': 'About me',
+    'about.body': [
+      'I hold an Electronics Technician degree from IFPB and I am in the final stretch of Computer Engineering at UFPB. I am a research scholarship holder at the TRIL lab and a volunteer full-stack developer at ExternaGran.',
+      'I like teaching: I was a teaching assistant for Digital Circuits I, an Arduino robotics instructor, and I designed a 120-hour microcontrollers course for 15 young people in the Paraíba Digital project.',
+    ],
+    'contact.title': 'Contact',
+    'contact.body': 'Email is the fastest way to reach me.',
+    'project.back': 'Back to projects',
+    'project.specs': 'Specs',
+    'project.photos': 'Photos',
+    'project.video': 'Video',
+    'project.repo': 'View the code on GitHub',
+    'project.open': 'Enlarge photo',
+    'project.close': 'Close',
+    'footer.place': 'João Pessoa, PB, Brazil',
+  },
+} as const;
+
+export type UiKey = keyof (typeof ui)['pt'];
+
+export function t(lang: Lang) {
+  return <K extends UiKey>(key: K) => ui[lang][key];
+}
+
+export const cvHref = '/cv/curriculo-aurelio-magalhaes.pdf';
+
+export function homeHref(lang: Lang) {
+  return lang === 'pt' ? '/' : '/en/';
+}
+
+export function projectHref(lang: Lang, slug: string) {
+  return lang === 'pt' ? `/projetos/${slug}/` : `/en/projects/${slug}/`;
+}

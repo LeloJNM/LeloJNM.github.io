@@ -1,0 +1,311 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Plot from './Plot.astro';
+import { t, homeHref, projectHref, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'projects'>;
+  figureNumber: number;
+}
+const { lang, entry, figureNumber } = Astro.props;
+const tr = t(lang);
+const slug = entry.id.split('/')[1];
+const other: Lang = lang === 'pt' ? 'en' : 'pt';
+const { title, summary, figure, figureCaption, specs, photos, video, repo } = entry.data;
+const { Content } = await render(entry);
+---
+<BaseLayout
+  lang={lang}
+  title={`${title}, Aurélio Magalhães`}
+  description={summary}
+  altHref={projectHref(other, slug)}
+>
+  <article class="wrap project">
+    <a class="project__back" href={`${homeHref(lang)}#projects`}>{tr('project.back')}</a>
+
+    <header class="project__head">
+      <div>
+        <h1 class="project__title">{title}</h1>
+        <p class="project__summary">{summary}</p>
+      </div>
+      <figure class="project__figure">
+        <div class="project__plot"><Plot kind={figure} /></div>
+        <figcaption class="caption">{tr('fig')} {figureNumber}: {figureCaption}</figcaption>
+      </figure>
+    </header>
+
+    <div class="project__body">
+      <div class="prose">
+        <Content />
+      </div>
+
+      <section class="specs" aria-labelledby="specs-title">
+        <h2 id="specs-title" class="project__h2">{tr('project.specs')}</h2>
+        <dl>
+          {specs.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {repo && (
+          <a class="btn specs__repo" href={repo}>{tr('project.repo')}</a>
+        )}
+      </section>
+    </div>
+
+    {photos.length > 0 && (
+      <section class="media" aria-labelledby="photos-title">
+        <h2 id="photos-title" class="project__h2">{tr('project.photos')}</h2>
+        <ul class="gallery">
+          {photos.map((p) => (
+            <li>
+              <figure>
+                <button class="gallery__open" type="button" data-full={p.src.src} data-alt={p.alt} data-caption={p.caption ?? ''} aria-label={`${tr('project.open')}: ${p.alt}`}>
+                  <Image src={p.src} alt={p.alt} widths={[400, 800]} sizes="(max-width: 52rem) 100vw, 33vw" />
+                </button>
+                {p.caption && <figcaption class="caption">{p.caption}</figcaption>}
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <dialog class="lightbox" aria-label={tr('project.photos')}>
+          <form method="dialog">
+            <button class="btn lightbox__close" type="submit">{tr('project.close')}</button>
+          </form>
+          <figure>
+            <img class="lightbox__img" alt="" />
+            <figcaption class="caption lightbox__caption"></figcaption>
+          </figure>
+        </dialog>
+      </section>
+    )}
+
+    {video && (
+      <section class="media" aria-labelledby="video-title">
+        <h2 id="video-title" class="project__h2">{tr('project.video')}</h2>
+        <figure>
+          <video class="media__video" src={video.src} controls preload="none" playsinline></video>
+          <figcaption class="caption">{video.caption}</figcaption>
+        </figure>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<script>
+  // Lightbox: open the full photo in the native <dialog>. Esc and the close
+  // button both close it; focus returns to the photo that opened it.
+  document.querySelectorAll<HTMLDialogElement>('.lightbox').forEach((dialog) => {
+    const img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
+    const caption = dialog.querySelector<HTMLElement>('.lightbox__caption')!;
+    let opener: HTMLElement | null = null;
+    dialog.closest('.media')!.querySelectorAll<HTMLButtonElement>('.gallery__open').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        opener = btn;
+        img.src = btn.dataset.full ?? '';
+        img.alt = btn.dataset.alt ?? '';
+        caption.textContent = btn.dataset.caption ?? '';
+        caption.hidden = !caption.textContent;
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+    // Close only on a click outside the dialog box (on the backdrop).
+    dialog.addEventListener('click', (e) => {
+      const r = dialog.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dialog.close();
+    });
+  });
+</script>
+
+<style>
+  .project {
+    padding-block: var(--s-8) 0;
+  }
+  .project__back {
+    display: inline-block;
+    padding-block: var(--s-2);
+    font-size: var(--t-caption-size);
+    color: var(--muted);
+    text-underline-offset: 0.25em;
+  }
+  .project__back:hover {
+    color: var(--ink);
+  }
+  .project__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-12);
+    align-items: center;
+    padding-block: var(--s-8) var(--s-12);
+    border-bottom: 1px solid var(--grid);
+  }
+  .project__title {
+    font-size: var(--t-h1-size);
+    font-weight: var(--t-name-weight);
+    font-stretch: var(--t-name-stretch);
+    line-height: var(--t-name-lh);
+    letter-spacing: var(--t-name-track);
+    word-spacing: 0.06em;
+    text-wrap: balance;
+  }
+  .project__summary {
+    margin-top: var(--s-4);
+    max-width: 40ch;
+    font-size: var(--t-lead-size);
+    line-height: var(--t-lead-lh);
+    color: var(--muted);
+  }
+  .project__figure {
+    background: var(--surface);
+    border: 1px solid var(--grid);
+    border-radius: var(--r-card);
+    padding: var(--s-4);
+  }
+  .project__plot {
+    aspect-ratio: 2 / 1;
+  }
+  .project__figure figcaption {
+    margin-top: var(--s-3);
+  }
+
+  .project__body {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--s-12);
+    align-items: start;
+    padding-block: var(--s-12);
+  }
+  .prose {
+    max-width: var(--measure);
+  }
+  /* Every h2 on this page shares one style. */
+  .prose :global(h2),
+  .project__h2 {
+    font-size: var(--t-h3-size);
+    font-weight: var(--t-h3-weight);
+    font-stretch: var(--t-h3-stretch);
+    line-height: var(--t-h3-lh);
+    margin-top: var(--s-12);
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(p),
+  .prose :global(ul) {
+    margin-top: var(--s-4);
+  }
+  .prose :global(li + li) {
+    margin-top: var(--s-2);
+  }
+
+  .specs {
+    position: sticky;
+    top: var(--s-6);
+    background: var(--surface);
+    border: 1px solid var(--grid);
+    border-radius: var(--r-card);
+    padding: var(--s-6);
+  }
+  .specs dl {
+    margin-top: var(--s-3);
+    font-size: var(--t-caption-size);
+    line-height: var(--t-caption-lh);
+  }
+  .specs dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--s-4);
+    padding-block: var(--s-2);
+    border-top: 1px solid var(--grid);
+  }
+  .specs dt {
+    color: var(--muted);
+  }
+  .specs__repo {
+    margin-top: var(--s-6);
+  }
+
+  .lightbox__caption {
+    margin-top: var(--s-2);
+  }
+  .media {
+    padding-block: var(--s-12);
+    border-top: 1px solid var(--grid);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--s-6);
+    margin-top: var(--s-8);
+    padding: 0;
+    list-style: none;
+  }
+  .gallery figcaption {
+    margin-top: var(--s-2);
+  }
+  .gallery__open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--grid);
+    border-radius: var(--r-figure);
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+  }
+  .gallery__open :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .lightbox {
+    max-width: min(90vw, 75rem);
+    max-height: 90vh;
+    margin: auto;
+    padding: var(--s-4);
+    border: 0;
+    border-radius: var(--r-card);
+    background: var(--surface);
+  }
+  .lightbox::backdrop {
+    background: color-mix(in srgb, var(--ink) 80%, transparent);
+  }
+  .lightbox form {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--s-3);
+  }
+  .lightbox__img {
+    max-height: calc(90vh - 6rem);
+    width: auto;
+    margin-inline: auto;
+  }
+  .media__video {
+    width: 100%;
+    max-width: 50rem;
+    margin-top: var(--s-8);
+    border-radius: var(--r-figure);
+    background: var(--ink);
+  }
+  .media figure figcaption {
+    margin-top: var(--s-2);
+  }
+
+  @media (max-width: 52rem) {
+    .project__head,
+    .project__body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-8);
+    }
+    .specs {
+      position: static;
+    }
+  }
+</style>

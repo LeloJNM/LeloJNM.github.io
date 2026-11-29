@@ -1,0 +1,179 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Plot from './Plot.astro';
+import ProjectCard from './ProjectCard.astro';
+import { t, contact, cvHref, homeHref, projectHref, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+
+const projects = (await getCollection('projects', ({ id }) => id.startsWith(`${lang}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const slugOf = (id: string) => id.split('/')[1];
+---
+<BaseLayout
+  lang={lang}
+  title={tr('meta.title')}
+  description={tr('meta.description')}
+  altHref={homeHref(lang === 'pt' ? 'en' : 'pt')}
+>
+  <section class="hero wrap" aria-labelledby="hero-name">
+    <div class="hero__text">
+      <h1 id="hero-name" class="hero__name">Aurélio<br />Magalhães</h1>
+      <p class="hero__pitch">{tr('hero.pitch')}</p>
+      <p class="hero__status">{tr('hero.status')}</p>
+      <ul class="hero__actions">
+        <li><a class="btn btn--primary" href={cvHref} download>{tr('hero.cv')}</a></li>
+        <li><a class="btn" href={contact.github} rel="me">GitHub</a></li>
+        <li><a class="btn" href={contact.linkedin} rel="me">LinkedIn</a></li>
+        <li><a class="btn" href={`mailto:${contact.email}`}>{tr('hero.email')}</a></li>
+      </ul>
+    </div>
+    <figure class="hero__figure">
+      <div class="hero__plot"><Plot kind="speech" animate /></div>
+      <figcaption class="caption">{tr('fig')} 0: {tr('hero.figure')}</figcaption>
+    </figure>
+  </section>
+
+  <section id="projects" class="section wrap" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="h2">{tr('projects.title')}</h2>
+    <div class="projects">
+      {projects.map((p, i) => (
+        <ProjectCard
+          href={projectHref(lang, slugOf(p.id))}
+          title={p.data.title}
+          summary={p.data.summary}
+          figure={p.data.figure}
+          figureCaption={p.data.figureCaption}
+          figureNumber={i + 1}
+          figLabel={tr('fig')}
+          specs={p.data.specs}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section id="about" class="section section--split wrap" aria-labelledby="about-title">
+    <h2 id="about-title" class="h2">{tr('about.title')}</h2>
+    <div class="prose">
+      {tr('about.body').map((para) => <p>{para}</p>)}
+    </div>
+  </section>
+
+  <section id="contact" class="section section--split wrap" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="h2">{tr('contact.title')}</h2>
+    <div class="prose">
+      <p>{tr('contact.body')}</p>
+      <p><a class="contact__email" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+      <p class="contact__links">
+        <a href={contact.linkedin} rel="me">LinkedIn</a>
+        <a href={contact.github} rel="me">GitHub</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-12);
+    align-items: center;
+    padding-block: var(--s-16) var(--s-12);
+  }
+  .hero__name {
+    font-size: var(--t-name-size);
+    font-weight: var(--t-name-weight);
+    font-stretch: var(--t-name-stretch);
+    line-height: var(--t-name-lh);
+    letter-spacing: var(--t-name-track);
+  }
+  .hero__pitch {
+    margin-top: var(--s-6);
+    max-width: 36ch;
+    font-size: var(--t-lead-size);
+    line-height: var(--t-lead-lh);
+    color: var(--muted);
+  }
+  .hero__status {
+    margin-top: var(--s-3);
+    max-width: 40ch;
+    font-size: var(--t-small-size);
+    line-height: var(--t-small-lh);
+    font-weight: var(--w-semibold);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-3);
+    margin-top: var(--s-8);
+    padding: 0;
+    list-style: none;
+  }
+  .hero__figure {
+    background: var(--surface);
+    border: 1px solid var(--grid);
+    border-radius: var(--r-card);
+    padding: var(--s-4);
+  }
+  .hero__plot {
+    aspect-ratio: 52 / 22;
+  }
+  .hero__figure figcaption {
+    margin-top: var(--s-3);
+  }
+
+  .section {
+    padding-block: var(--s-12);
+  }
+  /* Divider aligned with the content column, not the page padding. */
+  .section + .section {
+    background: linear-gradient(var(--grid), var(--grid)) top center / calc(100% - 2 * var(--page-pad)) 1px no-repeat;
+  }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--s-6);
+    margin-top: var(--s-8);
+  }
+  .section--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--s-12);
+  }
+  .prose {
+    max-width: var(--measure);
+  }
+  .prose p + p {
+    margin-top: var(--s-4);
+  }
+  .contact__email {
+    font-size: var(--t-lead-size);
+    font-weight: var(--w-semibold);
+    color: var(--signal);
+    text-underline-offset: 0.2em;
+  }
+  .contact__links {
+    display: flex;
+    gap: var(--s-6);
+  }
+
+  @media (max-width: 52rem) {
+    .hero,
+    .section--split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-8);
+    }
+    .hero {
+      padding-block: var(--s-12) var(--s-8);
+    }
+    .section--split {
+      gap: var(--s-4);
+    }
+  }
+</style>
