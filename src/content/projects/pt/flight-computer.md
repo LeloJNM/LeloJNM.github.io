@@ -1,7 +1,7 @@
 ---
 title: Computador de bordo
 summary: Placa e firmware de altimetria para validar a ejeção da carga útil em minifoguetes.
-order: 3
+order: 4
 figure: altitude
 figureCaption: A curva de altitude de um voo
 specs:

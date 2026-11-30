@@ -9,8 +9,8 @@ const projects = defineCollection({
       title: z.string(),
       summary: z.string(),
       order: z.number(),
-      /** Which plot the card draws: the voice signal, the offline/online step, the altitude curve. */
-      figure: z.enum(['voice', 'sync', 'altitude']),
+      /** Which plot the card draws: the voice signal, the offline/online step, the altitude curve, stock going down and restocked. */
+      figure: z.enum(['voice', 'sync', 'altitude', 'stock']),
       figureCaption: z.string(),
       specs: z.array(z.object({ label: z.string(), value: z.string() })),
       repo: z.string().url().optional(),

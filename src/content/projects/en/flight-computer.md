@@ -1,7 +1,7 @@
 ---
 title: Flight computer
 summary: A circuit board and altimetry firmware to validate payload ejection on model rockets.
-order: 3
+order: 4
 figure: altitude
 figureCaption: The altitude curve of a flight
 specs:

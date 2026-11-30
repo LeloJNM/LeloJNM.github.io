@@ -2,10 +2,11 @@
 /**
  * A small plot on a measuring grid, drawn as inline SVG.
  * kind: voice (a short burst of speech), sync (offline, then synced),
- * altitude (a flight's altitude curve), speech (the long hero signal).
+ * altitude (a flight's altitude curve), stock (stock falling with each scan,
+ * then restocked), speech (the long hero signal).
  */
 interface Props {
-  kind: 'voice' | 'sync' | 'altitude' | 'speech';
+  kind: 'voice' | 'sync' | 'altitude' | 'stock' | 'speech';
   /** Draw the trace once on page load (the hero's single motion moment). */
   animate?: boolean;
   class?: string;
@@ -19,6 +20,7 @@ const paths: Record<Props['kind'], string> = {
   voice: 'M0 75 H40 L50 30 60 120 70 45 80 105 90 60 100 88 110 75 H300',
   sync: 'M0 110 H90 V40 H170 V110 H300',
   altitude: 'M0 140 C60 130 100 20 150 18 S240 110 300 140',
+  stock: 'M0 30 H60 V55 H110 V80 H160 V115 H210 V30 H300',
   speech:
     'M0 110 H40 C50 110 55 60 70 110 S85 150 90 110 100 40 110 110 120 170 130 110 140 80 150 110 H200 C210 110 220 30 230 110 S245 190 250 110 260 50 270 110 280 140 290 110 H340 C350 110 360 70 370 110 S385 150 390 110 H520',
 };
