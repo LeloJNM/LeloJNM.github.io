@@ -39,3 +39,7 @@ Desenvolvi com a ajuda do Claude Code.
 O app funciona primeiro offline: tudo é salvo no aparelho e sincronizado com a API quando há conexão, sem perda de dados. As mesmas regras de validação valem no app, no painel e na API, e são testadas contra o contrato OpenAPI.
 
 No painel, cada visita aparece no mapa com o ponto GPS onde foi registrada, comparado ao endereço do cliente. Com esses pontos, o painel também reconstrói a rota do dia de cada vendedor.
+
+## Nome anterior
+
+O GranTrack se chamava ExternaGran. Nos currículos que enviei antes da mudança de nome, ele aparece com esse nome.

@@ -39,3 +39,7 @@ I built it with the help of Claude Code.
 The app is offline-first: everything is saved on the device and synced with the API when there is a connection, without data loss. The same validation rules apply in the app, the dashboard and the API, and they are tested against the OpenAPI contract.
 
 In the dashboard, each visit shows on a map with the GPS point where it was recorded, compared with the customer address. From those points the dashboard also rebuilds each salesperson's daily route.
+
+## Former name
+
+GranTrack used to be called ExternaGran. CVs I sent before the rename list it under that name.
