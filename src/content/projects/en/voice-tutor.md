@@ -9,7 +9,12 @@ specs:
   - { label: Firmware, value: "C++" }
   - { label: Backend, value: "Python, FastAPI, WebSocket" }
   - { label: AI, value: "OpenAI STT, LLM and TTS" }
+  - { label: Cost per call, value: "US$ 0.006 to 0.007 (gpt-realtime-mini)" }
   - { label: Where, value: "TRIL lab, UFPB" }
+videos:
+  - { src: "/videos/teco/funcionamento.mp4", poster: "/videos/teco/funcionamento.jpg", caption: "The robot in a conversation: the light ring changes colour with the state of the conversation" }
+  - { src: "/videos/teco/wifi-provisioning.mp4", poster: "/videos/teco/wifi-provisioning.jpg", caption: "Wi-Fi setup: the robot opens its own network and the phone sends the network credentials" }
+  - { src: "/videos/teco/custo-por-chamada.mp4", poster: "/videos/teco/custo-por-chamada.jpg", caption: "Backend log with the token and cost summary of each gpt-realtime-mini call (in Portuguese)", wide: true }
 ---
 
 ## The problem
@@ -20,7 +25,7 @@ Make a low-cost robot hold a real-time conversation with students, without the w
 
 The whole system, end to end:
 
-- the ESP32-S3 firmware in C++, with I2S audio capture and playback, captive-portal Wi-Fi setup and configuration rollback;
+- the ESP32-S3 firmware in C++, with I2S audio capture and playback, captive-portal Wi-Fi setup (the robot opens its own network to receive the local Wi-Fi credentials) and configuration rollback;
 - the Python AI backend with FastAPI, JWT authentication and SQLite;
 - an admin PWA to configure the robots.
 
@@ -28,4 +33,4 @@ The whole system, end to end:
 
 The robot records the student's speech and streams it over WebSocket to the backend. There, speech becomes text (STT), an LLM writes the answer and the answer comes back as audio (TTS), streamed so the robot starts talking before generation ends. There is also an OpenAI Realtime mode.
 
-To choose the models, I measured the latency of each conversation turn and the cost of each interaction. Tests run with pytest and on the real hardware.
+To choose the models, I measured the latency of each conversation turn and the cost of each interaction. At the end of each call the backend logs the input and output tokens (audio and text) and the estimated cost: with gpt-realtime-mini, each call came to US$ 0.006 to 0.007. Tests run with pytest and on the real hardware.

@@ -14,7 +14,7 @@ const { lang, entry, figureNumber } = Astro.props;
 const tr = t(lang);
 const slug = entry.id.split('/')[1];
 const other: Lang = lang === 'pt' ? 'en' : 'pt';
-const { title, summary, figure, figureCaption, specs, photos, video, repo } = entry.data;
+const { title, summary, figure, figureCaption, specs, photos, videos, repo } = entry.data;
 const { Content } = await render(entry);
 
 // Screens are shown whole, never cropped: landscape (desktop) and portrait
@@ -29,6 +29,10 @@ const photoItems = await Promise.all(
 const photoGroups = [
   { kind: 'wide', items: photoItems.filter((p) => p.wide), widths: [640, 1280], sizes: '(max-width: 52rem) 100vw, 50vw' },
   { kind: 'tall', items: photoItems.filter((p) => !p.wide), widths: [360, 720], sizes: '(max-width: 52rem) 50vw, 15rem' },
+].filter((g) => g.items.length > 0);
+const videoGroups = [
+  { kind: 'tall', items: videos.filter((v) => !v.wide) },
+  { kind: 'wide', items: videos.filter((v) => v.wide) },
 ].filter((g) => g.items.length > 0);
 ---
 <BaseLayout
@@ -101,13 +105,21 @@ const photoGroups = [
       </section>
     )}
 
-    {video && (
-      <section class="media" aria-labelledby="video-title">
-        <h2 id="video-title" class="project__h2">{tr('project.video')}</h2>
-        <figure>
-          <video class="media__video" src={video.src} controls preload="none" playsinline></video>
-          <figcaption class="caption">{video.caption}</figcaption>
-        </figure>
+    {videos.length > 0 && (
+      <section class="media" aria-labelledby="videos-title">
+        <h2 id="videos-title" class="project__h2">{tr('project.videos')}</h2>
+        {videoGroups.map((g) => (
+          <ul class:list={['gallery', `gallery--${g.kind}`]}>
+            {g.items.map((v) => (
+              <li>
+                <figure>
+                  <video class="media__video" src={v.src} poster={v.poster} controls preload="none" playsinline aria-label={v.caption}></video>
+                  <figcaption class="caption">{v.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        ))}
       </section>
     )}
   </article>
@@ -309,8 +321,8 @@ const photoGroups = [
   }
   .media__video {
     width: 100%;
-    max-width: 50rem;
-    margin-top: var(--s-8);
+    height: auto;
+    border: 1px solid var(--grid);
     border-radius: var(--r-figure);
     background: var(--ink);
   }

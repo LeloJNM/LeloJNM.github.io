@@ -17,7 +17,18 @@ const projects = defineCollection({
       photos: z
         .array(z.object({ src: image(), alt: z.string().min(1), caption: z.string().optional() }))
         .default([]),
-      video: z.object({ src: z.string(), caption: z.string() }).optional(),
+      videos: z
+        .array(
+          z.object({
+            src: z.string(),
+            /** Still frame shown before playback (preload is off). */
+            poster: z.string(),
+            caption: z.string(),
+            /** Landscape recording; portrait (phone) is the default. */
+            wide: z.boolean().default(false),
+          }),
+        )
+        .default([]),
     }),
 });
 
