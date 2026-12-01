@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import heroPhoto from '../assets/projects/voice-tutor/robo-conversando.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Plot from './Plot.astro';
 import ProjectCard from './ProjectCard.astro';
 import { t, contact, cvHref, homeHref, projectHref, type Lang } from '../i18n/ui';
 
@@ -35,7 +36,17 @@ const slugOf = (id: string) => id.split('/')[1];
       </ul>
     </div>
     <figure class="hero__figure">
-      <div class="hero__plot"><Plot kind="speech" animate /></div>
+      <div class="hero__plot">
+        <Image
+          class="hero__img"
+          src={heroPhoto}
+          alt={tr('hero.figureAlt')}
+          widths={[480, 960]}
+          sizes="(max-width: 52rem) 100vw, 40rem"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
       <figcaption class="caption">{tr('fig')} 0: {tr('hero.figure')}</figcaption>
     </figure>
   </section>
@@ -50,6 +61,7 @@ const slugOf = (id: string) => id.split('/')[1];
           summary={p.data.summary}
           figure={p.data.figure}
           figureCaption={p.data.figureCaption}
+          cover={p.data.cover}
           figureNumber={i + 1}
           figLabel={tr('fig')}
           specs={p.data.specs}
@@ -122,7 +134,16 @@ const slugOf = (id: string) => id.split('/')[1];
     padding: var(--s-4);
   }
   .hero__plot {
-    aspect-ratio: 52 / 22;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--r-figure);
+    overflow: hidden;
+  }
+  .hero__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 36%;
   }
   .hero__figure figcaption {
     margin-top: var(--s-3);

@@ -4,6 +4,7 @@ summary: "App de vendas de campo para várias lojas: funciona sem internet, sinc
 order: 2
 figure: sync
 figureCaption: O app fica offline e depois sincroniza
+cover: { src: "../../../assets/projects/grantrack/painel-dashboard.png", alt: "Dashboard do painel web do GranTrack com métricas de visitas e gráfico dos últimos 30 dias", position: "0% 0%", caption: "O dashboard do painel web" }
 photos:
   - { src: "../../../assets/projects/grantrack/painel-visita-gps.png", alt: "Painel web mostrando uma visita com o mapa: o ponto GPS da visita fica a 132 m do endereço do cliente", caption: "Detalhe da visita: o GPS confere se o vendedor estava no cliente" }
   - { src: "../../../assets/projects/grantrack/painel-dashboard.png", alt: "Dashboard do painel web com visitas do dia, da semana e do mês, gráfico dos últimos 30 dias e ranking de vendedores", caption: "Dashboard com as métricas das lojas" }

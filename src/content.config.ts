@@ -12,6 +12,16 @@ const projects = defineCollection({
       /** Which plot the card draws: the voice signal, the offline/online step, the altitude curve, stock going down and restocked. */
       figure: z.enum(['voice', 'sync', 'altitude', 'stock']),
       figureCaption: z.string(),
+      /** Real photo or screenshot shown on the home card instead of the plot. */
+      cover: z
+        .object({
+          src: image(),
+          alt: z.string().min(1),
+          caption: z.string(),
+          /** CSS object-position for the crop. */
+          position: z.string().default('50% 50%'),
+        })
+        .optional(),
       specs: z.array(z.object({ label: z.string(), value: z.string() })),
       repo: z.string().url().optional(),
       photos: z

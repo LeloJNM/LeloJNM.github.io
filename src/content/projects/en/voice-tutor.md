@@ -4,6 +4,7 @@ summary: A robot that talks with students. ESP32-S3 firmware and a Python backen
 order: 1
 figure: voice
 figureCaption: A sentence captured by the robot's microphone
+cover: { src: "../../../assets/projects/voice-tutor/robo-wifi.jpg", alt: "The tutor robot with its blue light ring on, next to a hand", position: "50% 62%", caption: "The robot at work: the light ring shows its state" }
 specs:
   - { label: Hardware, value: "ESP32-S3, I2S audio" }
   - { label: Firmware, value: "C++" }

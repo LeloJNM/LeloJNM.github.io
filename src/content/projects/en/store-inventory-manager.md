@@ -4,6 +4,7 @@ summary: "QR code stock control: an ESP32-CAM photographs the product, the API r
 order: 3
 figure: stock
 figureCaption: Stock drops with each withdrawal and rises when restocked
+cover: { src: "../../../assets/projects/store-inventory-manager/montagem.jpeg", alt: "Breadboard build with the ESP32-CAM, status LEDs and an Arduino Uno", position: "50% 58%", caption: "The build with the ESP32-CAM" }
 repo: https://github.com/LeloJNM/store-inventory-manager
 photos:
   - { src: "../../../assets/projects/store-inventory-manager/scanner-retirada.png", alt: "Dashboard showing the product read by the camera, a Minipa digital multimeter, with its current stock and the withdrawal form", caption: "A product scan and its stock withdrawal" }

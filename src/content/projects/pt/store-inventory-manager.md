@@ -4,6 +4,7 @@ summary: "Controle de estoque com QR Code: uma ESP32-CAM fotografa o produto, a 
 order: 3
 figure: stock
 figureCaption: O estoque cai a cada retirada e sobe na reposição
+cover: { src: "../../../assets/projects/store-inventory-manager/montagem.jpeg", alt: "Montagem em protoboard com a ESP32-CAM, LEDs de estado e um Arduino Uno", position: "50% 58%", caption: "A montagem com a ESP32-CAM" }
 repo: https://github.com/LeloJNM/store-inventory-manager
 photos:
   - { src: "../../../assets/projects/store-inventory-manager/scanner-retirada.png", alt: "Dashboard mostrando o produto lido pela câmera, Multímetro Digital Minipa, com o estoque atual e o formulário de retirada", caption: "Leitura de um produto e registro da retirada" }

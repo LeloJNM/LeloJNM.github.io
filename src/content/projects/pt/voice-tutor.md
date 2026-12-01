@@ -4,6 +4,7 @@ summary: Um robô que conversa com alunos por voz. Firmware no ESP32-S3 e backen
 order: 1
 figure: voice
 figureCaption: Uma fala capturada pelo microfone do robô
+cover: { src: "../../../assets/projects/voice-tutor/robo-wifi.jpg", alt: "O robô tutor com o anel de luz azul aceso, ao lado de uma mão", position: "50% 62%", caption: "O robô em funcionamento: o anel de luz indica o estado" }
 specs:
   - { label: Hardware, value: "ESP32-S3, áudio I2S" }
   - { label: Firmware, value: "C++" }

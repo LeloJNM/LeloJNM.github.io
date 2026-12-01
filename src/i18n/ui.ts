@@ -24,7 +24,8 @@ export const ui = {
       'Estudante de Engenharia de Computação na UFPB. Construo sistemas inteiros, do firmware no ESP32 ao backend com IA.',
     'hero.status': 'Procurando estágio, trainee ou vaga júnior, em João Pessoa ou remoto.',
     'hero.cv': 'Baixar currículo (PDF)',
-    'hero.figure': 'Uma fala chegando ao robô tutor: o sinal de voz que o firmware captura e envia ao backend.',
+    'hero.figure': 'O robô tutor por voz conversando: o anel de luz verde indica o estado da conversa.',
+    'hero.figureAlt': 'O robô tutor por voz sobre a mesa, com o anel de luz verde aceso na base',
     'projects.title': 'Projetos',
     'about.title': 'Sobre mim',
     'about.body': [
@@ -58,7 +59,8 @@ export const ui = {
       'Computer Engineering student at UFPB, Brazil. I build whole systems, from ESP32 firmware to AI backends.',
     'hero.status': 'Looking for an internship, trainee or junior role, remote or in João Pessoa.',
     'hero.cv': 'Download CV (PDF, in Portuguese)',
-    'hero.figure': 'A spoken sentence reaching the voice tutor robot: the signal the firmware captures and streams to the backend.',
+    'hero.figure': 'The voice tutor robot in a conversation: the green light ring shows the state of the conversation.',
+    'hero.figureAlt': 'The voice tutor robot on a desk, with the green light ring on at its base',
     'projects.title': 'Projects',
     'about.title': 'About me',
     'about.body': [

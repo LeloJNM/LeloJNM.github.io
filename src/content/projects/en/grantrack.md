@@ -4,6 +4,7 @@ summary: "A field sales app for several stores: it works offline, syncs without 
 order: 2
 figure: sync
 figureCaption: The app goes offline, then syncs
+cover: { src: "../../../assets/projects/grantrack/painel-dashboard.png", alt: "GranTrack web dashboard with visit metrics and a chart of the last 30 days", position: "0% 0%", caption: "The web dashboard" }
 photos:
   - { src: "../../../assets/projects/grantrack/painel-visita-gps.png", alt: "Web dashboard showing a visit on a map: the visit GPS point is 132 m from the customer address", caption: "Visit detail: GPS checks the salesperson was at the customer" }
   - { src: "../../../assets/projects/grantrack/painel-dashboard.png", alt: "Web dashboard with visits today, this week and this month, a 30-day chart and a salesperson ranking", caption: "Dashboard with each store's metrics" }
