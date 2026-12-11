@@ -24,8 +24,8 @@ export const ui = {
       'Estudante de Engenharia de Computação na UFPB. Construo sistemas inteiros, do firmware no ESP32 ao backend com IA.',
     'hero.status': 'Procurando estágio, trainee ou vaga júnior, em João Pessoa ou remoto.',
     'hero.cv': 'Baixar currículo (PDF)',
-    'hero.figure': 'O robô tutor por voz conversando: o anel de luz verde indica o estado da conversa.',
-    'hero.figureAlt': 'O robô tutor por voz sobre a mesa, com o anel de luz verde aceso na base',
+    'hero.figure': 'O robô tutor por voz e a placa ESP32-S3: o anel de luz verde indica o estado da conversa.',
+    'hero.figureAlt': 'O robô tutor por voz com os olhos de LED azuis acesos, ao lado da placa ESP32-S3 com o anel de luz verde aceso',
     'projects.title': 'Projetos',
     'about.title': 'Sobre mim',
     'about.body': [
@@ -59,8 +59,8 @@ export const ui = {
       'Computer Engineering student at UFPB, Brazil. I build whole systems, from ESP32 firmware to AI backends.',
     'hero.status': 'Looking for an internship, trainee or junior role, remote or in João Pessoa.',
     'hero.cv': 'Download CV (PDF, in Portuguese)',
-    'hero.figure': 'The voice tutor robot in a conversation: the green light ring shows the state of the conversation.',
-    'hero.figureAlt': 'The voice tutor robot on a desk, with the green light ring on at its base',
+    'hero.figure': 'The voice tutor robot and the ESP32-S3 board: the green light ring shows the state of the conversation.',
+    'hero.figureAlt': 'The voice tutor robot with its blue LED eyes lit, next to the ESP32-S3 board with its green light ring on',
     'projects.title': 'Projects',
     'about.title': 'About me',
     'about.body': [
