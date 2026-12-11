@@ -12,6 +12,7 @@ export const ui = {
     'meta.title': 'Aurélio Magalhães, Engenharia de Computação',
     'meta.description':
       'Portfólio de Aurélio Magalhães: robô tutor por voz, app de vendas offline-first e computador de bordo para minifoguetes.',
+    'meta.ogAlt': 'Aurélio Magalhães, back-end e full-stack com Python, Node.js e React. Ao lado, o robô tutor por voz e a placa ESP32-S3.',
     'nav.label': 'Principal',
     'nav.skip': 'Pular para o conteúdo',
     'fig': 'Fig.',
@@ -47,6 +48,7 @@ export const ui = {
     'meta.title': 'Aurélio Magalhães, Computer Engineering',
     'meta.description':
       'Portfolio of Aurélio Magalhães: a voice tutor robot, an offline-first sales app and a flight computer for model rockets.',
+    'meta.ogAlt': 'Aurélio Magalhães, back-end and full-stack with Python, Node.js and React. Next to it, the voice tutor robot and the ESP32-S3 board.',
     'nav.label': 'Main',
     'nav.skip': 'Skip to content',
     'fig': 'Fig.',
