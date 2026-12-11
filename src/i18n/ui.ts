@@ -22,7 +22,7 @@ export const ui = {
     'nav.contact': 'Contato',
     'nav.switch': 'English',
     'hero.pitch':
-      'Estudante de Engenharia de Computação na UFPB. Construo sistemas inteiros, do firmware no ESP32 ao backend com IA.',
+      'Estudante de Engenharia de Computação na UFPB. Desenvolvo back-end e full-stack com Python, Node.js e React, além de IA de voz e sistemas embarcados.',
     'hero.status': 'Procurando estágio, trainee ou vaga júnior, em João Pessoa ou remoto.',
     'hero.cv': 'Baixar currículo (PDF)',
     'hero.figure': 'O robô tutor por voz e a placa ESP32-S3: o anel de luz verde indica o estado da conversa.',
@@ -58,7 +58,7 @@ export const ui = {
     'nav.contact': 'Contact',
     'nav.switch': 'Português',
     'hero.pitch':
-      'Computer Engineering student at UFPB, Brazil. I build whole systems, from ESP32 firmware to AI backends.',
+      'Computer Engineering student at UFPB, Brazil. I build back-end and full-stack systems with Python, Node.js and React, plus voice AI and embedded systems.',
     'hero.status': 'Looking for an internship, trainee or junior role, remote or in João Pessoa.',
     'hero.cv': 'Download CV (PDF, in Portuguese)',
     'hero.figure': 'The voice tutor robot and the ESP32-S3 board: the green light ring shows the state of the conversation.',
