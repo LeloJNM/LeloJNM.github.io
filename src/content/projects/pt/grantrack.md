@@ -18,7 +18,10 @@ specs:
   - { label: Painel, value: "React" }
   - { label: API, value: "Node.js, Express, PostgreSQL" }
   - { label: Contrato, value: "OpenAPI" }
-  - { label: Onde, value: "ExternaGran, voluntário" }
+  - { label: Onde, value: "Voluntário, remoto" }
+  - { label: Em produção, value: "Desde 11/2026" }
+  - { label: Uso, value: "21 usuários em 6 lojas" }
+  - { label: PRs, value: "67 de 113 aceitos" }
 ---
 
 ## O problema
@@ -27,13 +30,21 @@ Vendedores de campo nem sempre têm sinal. Um pedido registrado sem internet nã
 
 ## O que construí
 
-Um MVP multi-loja, hoje em teste com uso real:
+Um sistema multiloja, em produção desde novembro de 2026:
 
 - o app dos vendedores em React Native com Expo, para registrar visitas e criar orçamentos na hora;
 - o painel web em React para quem gerencia as lojas, com métricas de visitas por loja e por vendedor;
 - a API em Node.js com Express e PostgreSQL, rodando em Docker.
 
-Desenvolvi com a ajuda do Claude Code.
+Sou o principal contribuidor do time: 67 dos 113 pull requests aceitos são meus. Desenvolvo com o Claude Code; a arquitetura, a revisão e a validação são minhas.
+
+## Em números
+
+No primeiro mês em produção:
+
+- **21 usuários em 6 lojas**: 15 vendedores, 2 gerentes e 4 administradores;
+- **172 visitas** registradas e **36 orçamentos** criados;
+- **mais de 25 mil clientes** e **mais de 15 mil produtos** sincronizados do ERP das lojas.
 
 ## Como funciona
 

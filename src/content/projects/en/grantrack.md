@@ -18,7 +18,10 @@ specs:
   - { label: Dashboard, value: "React" }
   - { label: API, value: "Node.js, Express, PostgreSQL" }
   - { label: Contract, value: "OpenAPI" }
-  - { label: Where, value: "ExternaGran, volunteer" }
+  - { label: Where, value: "Volunteer, remote" }
+  - { label: In production, value: "Since 11/2026" }
+  - { label: Usage, value: "21 users in 6 stores" }
+  - { label: PRs, value: "67 of 113 merged" }
 ---
 
 ## The problem
@@ -27,13 +30,21 @@ Field salespeople do not always have signal. An order recorded offline must not 
 
 ## What I built
 
-A multi-store MVP, now being tested in real use:
+A multi-store system, in production since November 2026:
 
 - the salespeople's app in React Native with Expo, to log visits and create quotes on the spot;
 - the React web dashboard for store managers, with visit metrics per store and per salesperson;
 - the Node.js/Express API with PostgreSQL, running in Docker.
 
-I built it with the help of Claude Code.
+I am the team's top contributor: 67 of the 113 merged pull requests are mine. I build it with Claude Code; the architecture, review and validation are mine.
+
+## In numbers
+
+In its first month in production:
+
+- **21 users in 6 stores**: 15 salespeople, 2 store managers and 4 admins;
+- **172 visits** logged and **36 quotes** created;
+- **over 25,000 customers** and **over 15,000 products** synced from the stores' ERP.
 
 ## How it works
 

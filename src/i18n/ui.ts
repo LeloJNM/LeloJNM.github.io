@@ -30,7 +30,7 @@ export const ui = {
     'projects.title': 'Projetos',
     'about.title': 'Sobre mim',
     'about.body': [
-      'Sou técnico em Eletrônica pelo IFPB e estou na reta final de Engenharia de Computação na UFPB. Hoje sou bolsista de pesquisa no Laboratório TRIL e desenvolvedor full-stack voluntário na ExternaGran.',
+      'Sou técnico em Eletrônica pelo IFPB e estou na reta final de Engenharia de Computação na UFPB. Hoje sou bolsista de pesquisa no Laboratório TRIL e desenvolvedor full-stack voluntário no GranTrack, sistema de vendas de campo em produção em 6 lojas.',
       'Gosto de ensinar: fui monitor de Circuitos Digitais I, instrutor de robótica com Arduino e montei um curso de 120 horas de microcontroladores para 15 jovens no projeto Paraíba Digital.',
     ],
     'contact.title': 'Contato',
@@ -66,7 +66,7 @@ export const ui = {
     'projects.title': 'Projects',
     'about.title': 'About me',
     'about.body': [
-      'I hold an Electronics Technician degree from IFPB and I am in the final stretch of Computer Engineering at UFPB. I am a research scholarship holder at the TRIL lab and a volunteer full-stack developer at ExternaGran.',
+      'I hold an Electronics Technician degree from IFPB and I am in the final stretch of Computer Engineering at UFPB. I am a research scholarship holder at the TRIL lab and a volunteer full-stack developer on GranTrack, a field sales system in production in 6 stores.',
       'I like teaching: I was a teaching assistant for Digital Circuits I, an Arduino robotics instructor, and I designed a 120-hour microcontrollers course for 15 young people in the Paraíba Digital project.',
     ],
     'contact.title': 'Contact',
