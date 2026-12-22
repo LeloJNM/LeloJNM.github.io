@@ -1,15 +1,15 @@
 ---
 title: Robô tutor por voz
-summary: Um robô que conversa com alunos por voz. Firmware no ESP32-S3 e backend em Python que transforma fala em resposta falada.
-order: 1
+summary: Um robô que conversa com alunos por voz. A IA de voz, em um backend Python, transforma fala em resposta falada, com firmware no ESP32-S3.
+order: 2
 figure: voice
 figureCaption: Uma fala capturada pelo microfone do robô
 cover: { src: "../../../assets/projects/voice-tutor/robo-frente.jpg", alt: "O robô tutor, branco com visor escuro, com os olhos de LED azuis acesos", position: "50% 50%", caption: "O Teco, o robô tutor por voz" }
 specs:
-  - { label: Hardware, value: "ESP32-S3, áudio I2S" }
-  - { label: Firmware, value: "C++" }
-  - { label: Backend, value: "Python, FastAPI, WebSocket" }
   - { label: IA, value: "OpenAI na nuvem ou modelos locais (Qwen 3.5 4B, Cohere Transcribe, Kokoro)" }
+  - { label: Backend, value: "Python, FastAPI, WebSocket" }
+  - { label: Firmware, value: "C++" }
+  - { label: Hardware, value: "ESP32-S3, áudio I2S" }
   - { label: Custo por chamada, value: "R$ 0,032 a 0,036 (gpt-realtime-mini); zero de API no modo local" }
   - { label: Onde, value: "Laboratório TRIL, UFPB" }
 photos:

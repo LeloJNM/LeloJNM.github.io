@@ -1,7 +1,7 @@
 ---
 title: GranTrack
 summary: "App de vendas de campo para várias lojas: funciona sem internet, sincroniza sem perder dados e confere pelo GPS onde cada visita aconteceu."
-order: 2
+order: 1
 figure: sync
 figureCaption: O app fica offline e depois sincroniza
 cover: { src: "../../../assets/projects/grantrack/painel-dashboard.png", alt: "Dashboard do painel web do GranTrack com métricas de visitas e gráfico dos últimos 30 dias", position: "0% 0%", caption: "O dashboard do painel web" }
@@ -18,7 +18,7 @@ specs:
   - { label: Painel, value: "React" }
   - { label: API, value: "Node.js, Express, PostgreSQL" }
   - { label: Contrato, value: "OpenAPI" }
-  - { label: Onde, value: "Voluntário, remoto" }
+  - { label: Onde, value: "Remoto" }
   - { label: Em produção, value: "Desde 11/2026" }
   - { label: Uso, value: "21 usuários em 6 lojas" }
   - { label: PRs, value: "67 de 113 aceitos" }

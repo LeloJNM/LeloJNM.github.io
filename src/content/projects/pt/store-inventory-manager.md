@@ -13,10 +13,10 @@ photos:
   - { src: "../../../assets/projects/store-inventory-manager/nao-cadastrado.png", alt: "Aviso de produto não cadastrado para um QR Code desconhecido, com as leituras recentes ao lado", caption: "QR Code desconhecido: o painel avisa que o produto não está cadastrado" }
   - { src: "../../../assets/projects/store-inventory-manager/montagem.jpeg", alt: "Montagem em protoboard com a ESP32-CAM, LEDs verde e vermelho e um Arduino Uno usado como adaptador USB-serial", caption: "Montagem: ESP32-CAM com LEDs de estado e Arduino Uno para gravar o firmware" }
 specs:
-  - { label: Hardware, value: "ESP32-CAM, câmera OV2640" }
-  - { label: Firmware, value: "C++ (Arduino)" }
-  - { label: Backend, value: "Python, FastAPI, PostgreSQL" }
   - { label: Painel, value: "Next.js, React, Tailwind" }
+  - { label: Backend, value: "Python, FastAPI, PostgreSQL" }
+  - { label: Firmware, value: "C++ (Arduino)" }
+  - { label: Hardware, value: "ESP32-CAM, câmera OV2640" }
   - { label: Onde, value: "Disciplina de Sistemas Embarcados" }
 ---
 

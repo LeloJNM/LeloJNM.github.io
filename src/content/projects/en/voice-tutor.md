@@ -1,15 +1,15 @@
 ---
 title: Voice tutor robot
-summary: A robot that talks with students. ESP32-S3 firmware and a Python backend that turns speech into a spoken answer.
-order: 1
+summary: A robot that talks with students. Voice AI on a Python backend turns speech into a spoken answer, with firmware on the ESP32-S3.
+order: 2
 figure: voice
 figureCaption: A sentence captured by the robot's microphone
 cover: { src: "../../../assets/projects/voice-tutor/robo-frente.jpg", alt: "The tutor robot, white with a dark visor, its blue LED eyes lit", position: "50% 50%", caption: "Teco, the voice tutor robot" }
 specs:
-  - { label: Hardware, value: "ESP32-S3, I2S audio" }
-  - { label: Firmware, value: "C++" }
-  - { label: Backend, value: "Python, FastAPI, WebSocket" }
   - { label: AI, value: "OpenAI in the cloud or local models (Qwen 3.5 4B, Cohere Transcribe, Kokoro)" }
+  - { label: Backend, value: "Python, FastAPI, WebSocket" }
+  - { label: Firmware, value: "C++" }
+  - { label: Hardware, value: "ESP32-S3, I2S audio" }
   - { label: Cost per call, value: "US$ 0.006 to 0.007 (gpt-realtime-mini); zero API cost in local mode" }
   - { label: Where, value: "TRIL lab, UFPB" }
 photos:

@@ -4,6 +4,10 @@ summary: A circuit board and altimetry firmware to validate payload ejection on 
 order: 4
 figure: altitude
 figureCaption: The altitude curve of a flight
+cover: { src: "../../../assets/projects/flight-computer/esquematico.png", alt: "Flight computer schematic with an Arduino Nano, a BMP180 sensor, an SD card module, a buzzer and the ejection trigger circuit", position: "50% 50%", caption: "The flight computer schematic" }
+photos:
+  - { src: "../../../assets/projects/flight-computer/esquematico.png", alt: "Flight computer schematic with an Arduino Nano, a BMP180 sensor, an SD card module, a buzzer and the ejection trigger circuit", caption: "Schematic: Arduino Nano, BMP180 sensor and SD card" }
+  - { src: "../../../assets/projects/flight-computer/pcb.png", alt: "Printed circuit board layout, with traces connecting the Arduino Nano, the BMP180 sensor and the SD card module", caption: "PCB layout, version 0.15" }
 specs:
   - { label: Hardware, value: "Custom PCB, sensors" }
   - { label: Firmware, value: "C/C++, altimetry" }

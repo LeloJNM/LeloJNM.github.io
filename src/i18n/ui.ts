@@ -11,8 +11,8 @@ export const ui = {
   pt: {
     'meta.title': 'Aurélio Magalhães, Engenharia de Computação',
     'meta.description':
-      'Portfólio de Aurélio Magalhães: robô tutor por voz, app de vendas offline-first e computador de bordo para minifoguetes.',
-    'meta.ogAlt': 'Aurélio Magalhães, back-end e full-stack com Python, Node.js e React. Ao lado, o robô tutor por voz e a placa ESP32-S3.',
+      'Portfólio de Aurélio Magalhães, desenvolvedor Full Stack: app de vendas offline-first, robô tutor por voz com IA e controle de estoque por QR code.',
+    'meta.ogAlt': 'Aurélio Magalhães, desenvolvedor Full Stack com Python, Node.js e React. Ao lado, o robô tutor por voz e a placa ESP32-S3.',
     'nav.label': 'Principal',
     'nav.skip': 'Pular para o conteúdo',
     'fig': 'Fig.',
@@ -22,7 +22,7 @@ export const ui = {
     'nav.contact': 'Contato',
     'nav.switch': 'English',
     'hero.pitch':
-      'Estudante de Engenharia de Computação na UFPB. Desenvolvo back-end e full-stack com Python, Node.js e React, além de IA de voz e sistemas embarcados.',
+      'Desenvolvedor Full Stack com Python, Node.js e React. Também trabalho com IA aplicada, backend e sistemas embarcados. Estudante de Engenharia de Computação na UFPB.',
     'hero.status': 'Procurando estágio, trainee ou vaga júnior, em João Pessoa ou remoto.',
     'hero.cv': 'Baixar currículo (PDF)',
     'hero.figure': 'O robô tutor por voz e a placa ESP32-S3: o anel de luz verde indica o estado da conversa.',
@@ -30,7 +30,7 @@ export const ui = {
     'projects.title': 'Projetos',
     'about.title': 'Sobre mim',
     'about.body': [
-      'Sou técnico em Eletrônica pelo IFPB e estou na reta final de Engenharia de Computação na UFPB. Hoje sou bolsista de pesquisa no Laboratório TRIL e desenvolvedor full-stack voluntário no GranTrack, sistema de vendas de campo em produção em 6 lojas.',
+      'Sou técnico em Eletrônica pelo IFPB e estou na reta final de Engenharia de Computação na UFPB. Hoje sou desenvolvedor Full Stack no GranTrack, sistema de vendas de campo em produção em 6 lojas, e bolsista de pesquisa no Laboratório TRIL, onde criei um robô tutor com IA de voz.',
       'Gosto de ensinar: fui monitor de Circuitos Digitais I, instrutor de robótica com Arduino e montei um curso de 120 horas de microcontroladores para 15 jovens no projeto Paraíba Digital.',
     ],
     'contact.title': 'Contato',
@@ -47,8 +47,8 @@ export const ui = {
   en: {
     'meta.title': 'Aurélio Magalhães, Computer Engineering',
     'meta.description':
-      'Portfolio of Aurélio Magalhães: a voice tutor robot, an offline-first sales app and a flight computer for model rockets.',
-    'meta.ogAlt': 'Aurélio Magalhães, back-end and full-stack with Python, Node.js and React. Next to it, the voice tutor robot and the ESP32-S3 board.',
+      'Portfolio of Aurélio Magalhães, Full Stack Developer: an offline-first sales app, an AI voice tutor robot and QR code stock control.',
+    'meta.ogAlt': 'Aurélio Magalhães, Full Stack Developer with Python, Node.js and React. Next to it, the voice tutor robot and the ESP32-S3 board.',
     'nav.label': 'Main',
     'nav.skip': 'Skip to content',
     'fig': 'Fig.',
@@ -58,7 +58,7 @@ export const ui = {
     'nav.contact': 'Contact',
     'nav.switch': 'Português',
     'hero.pitch':
-      'Computer Engineering student at UFPB, Brazil. I build back-end and full-stack systems with Python, Node.js and React, plus voice AI and embedded systems.',
+      'Full Stack Developer working with Python, Node.js and React. I also work with applied AI, backend and embedded systems. Computer Engineering student at UFPB, Brazil.',
     'hero.status': 'Looking for an internship, trainee or junior role, remote or in João Pessoa.',
     'hero.cv': 'Download CV (PDF, in Portuguese)',
     'hero.figure': 'The voice tutor robot and the ESP32-S3 board: the green light ring shows the state of the conversation.',
@@ -66,7 +66,7 @@ export const ui = {
     'projects.title': 'Projects',
     'about.title': 'About me',
     'about.body': [
-      'I hold an Electronics Technician degree from IFPB and I am in the final stretch of Computer Engineering at UFPB. I am a research scholarship holder at the TRIL lab and a volunteer full-stack developer on GranTrack, a field sales system in production in 6 stores.',
+      'I hold an Electronics Technician degree from IFPB and I am in the final stretch of Computer Engineering at UFPB. I am a Full Stack Developer on GranTrack, a field sales system in production in 6 stores, and a research scholarship holder at the TRIL lab, where I built an AI voice tutor robot.',
       'I like teaching: I was a teaching assistant for Digital Circuits I, an Arduino robotics instructor, and I designed a 120-hour microcontrollers course for 15 young people in the Paraíba Digital project.',
     ],
     'contact.title': 'Contact',

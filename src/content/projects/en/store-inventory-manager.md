@@ -13,10 +13,10 @@ photos:
   - { src: "../../../assets/projects/store-inventory-manager/nao-cadastrado.png", alt: "Unregistered product warning for an unknown QR code, with recent scans beside it", caption: "Unknown QR code: the dashboard says the product is not registered" }
   - { src: "../../../assets/projects/store-inventory-manager/montagem.jpeg", alt: "Breadboard build with the ESP32-CAM, green and red LEDs and an Arduino Uno used as a USB-serial adapter", caption: "Build: ESP32-CAM with status LEDs and an Arduino Uno to flash the firmware" }
 specs:
-  - { label: Hardware, value: "ESP32-CAM, OV2640 camera" }
-  - { label: Firmware, value: "C++ (Arduino)" }
-  - { label: Backend, value: "Python, FastAPI, PostgreSQL" }
   - { label: Dashboard, value: "Next.js, React, Tailwind" }
+  - { label: Backend, value: "Python, FastAPI, PostgreSQL" }
+  - { label: Firmware, value: "C++ (Arduino)" }
+  - { label: Hardware, value: "ESP32-CAM, OV2640 camera" }
   - { label: Where, value: "Embedded Systems course" }
 ---
 

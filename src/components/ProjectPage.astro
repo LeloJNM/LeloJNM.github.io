@@ -14,7 +14,7 @@ const { lang, entry, figureNumber } = Astro.props;
 const tr = t(lang);
 const slug = entry.id.split('/')[1];
 const other: Lang = lang === 'pt' ? 'en' : 'pt';
-const { title, summary, figure, figureCaption, specs, photos, videos, repo } = entry.data;
+const { title, summary, figure, figureCaption, cover, specs, photos, videos, repo } = entry.data;
 const { Content } = await render(entry);
 
 // Screens are shown whole, never cropped: landscape (desktop) and portrait
@@ -50,8 +50,21 @@ const videoGroups = [
         <p class="project__summary">{summary}</p>
       </div>
       <figure class="project__figure">
-        <div class="project__plot"><Plot kind={figure} /></div>
-        <figcaption class="caption">{tr('fig')} {figureNumber}: {figureCaption}</figcaption>
+        {cover ? (
+          <Image
+            class:list={['project__cover', { 'project__cover--crop': cover.src.width < cover.src.height }]}
+            src={cover.src}
+            alt={cover.alt}
+            widths={[480, 960]}
+            sizes="(max-width: 52rem) 100vw, 40rem"
+            style={`object-position: ${cover.position}`}
+            loading="eager"
+            fetchpriority="high"
+          />
+        ) : (
+          <div class="project__plot"><Plot kind={figure} /></div>
+        )}
+        <figcaption class="caption">{tr('fig')} {figureNumber}: {cover?.caption ?? figureCaption}</figcaption>
       </figure>
     </header>
 
@@ -198,6 +211,17 @@ const videoGroups = [
   }
   .project__plot {
     aspect-ratio: 2 / 1;
+  }
+  /* Screens are shown whole; portrait photos are cropped like the cards. */
+  .project__cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-figure);
+  }
+  .project__cover--crop {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
   }
   .project__figure figcaption {
     margin-top: var(--s-3);

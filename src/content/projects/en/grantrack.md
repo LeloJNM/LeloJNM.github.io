@@ -1,7 +1,7 @@
 ---
 title: GranTrack
 summary: "A field sales app for several stores: it works offline, syncs without losing data and uses GPS to check where each visit happened."
-order: 2
+order: 1
 figure: sync
 figureCaption: The app goes offline, then syncs
 cover: { src: "../../../assets/projects/grantrack/painel-dashboard.png", alt: "GranTrack web dashboard with visit metrics and a chart of the last 30 days", position: "0% 0%", caption: "The web dashboard" }
@@ -18,7 +18,7 @@ specs:
   - { label: Dashboard, value: "React" }
   - { label: API, value: "Node.js, Express, PostgreSQL" }
   - { label: Contract, value: "OpenAPI" }
-  - { label: Where, value: "Volunteer, remote" }
+  - { label: Where, value: "Remote" }
   - { label: In production, value: "Since 11/2026" }
   - { label: Usage, value: "21 users in 6 stores" }
   - { label: PRs, value: "67 of 113 merged" }
